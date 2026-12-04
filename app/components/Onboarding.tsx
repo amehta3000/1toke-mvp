@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { chipGroups, coreKeys, labels, toleranceHints, modeHints, leanReadoutText } from '@/lib/defaults';
 import { Preferences } from '@/lib/types';
+import Capsule from './Capsule';
 
 const steps = [
   {
@@ -66,8 +67,10 @@ export default function Onboarding({ prefs, setPrefs, onDone }: {
 
   return <div className="onboard">
     <div className="onboard-card card stack">
-      <div className="dots">{steps.map((_, i) => <span key={i} className={`dot ${i === step ? 'on' : i < step ? 'done' : ''}`} />)}</div>
-      <div className="kicker">{steps[step].kicker}</div>
+      <Capsule className="step-capsule" badge={`0${step + 1}`} badgeLabel={`Step ${step + 1} of ${steps.length}`}>
+        <span>{steps[step].kicker}</span>
+        <span className="dots" aria-hidden="true">{steps.map((_, i) => <span key={i} className={`dot ${i === step ? 'on' : i < step ? 'done' : ''}`} />)}</span>
+      </Capsule>
       <h2>{steps[step].title}</h2>
       <p>{steps[step].blurb}</p>
 

@@ -16,6 +16,8 @@ import ProfileTab from './components/ProfileTab';
 import InstallPrompt from './components/InstallPrompt';
 import AccountCard from './components/AccountCard';
 import TunedForStrip from './components/TunedForStrip';
+import Capsule from './components/Capsule';
+import Icon from './components/Icon';
 
 const storageKey = '1toke:prefs';
 const onboardedKey = '1toke:onboarded';
@@ -90,9 +92,9 @@ async function readAnalyze(res: Response, onStage: (s: Stage) => void): Promise<
 }
 
 const navItems = [
-  { id: 'scan', label: 'Scan', icon: '🔍' },
-  { id: 'journal', label: 'Journal', icon: '📓' },
-  { id: 'profile', label: 'Profile', icon: '🎛' }
+  { id: 'scan', label: 'Scan', icon: 'scan' },
+  { id: 'journal', label: 'Journal', icon: 'journal' },
+  { id: 'profile', label: 'Profile', icon: 'profile' }
 ] as const;
 
 // One line, not three: the old kicker + h1 + subhead block repeated the same
@@ -513,7 +515,7 @@ export default function Page() {
   if (showOnboarding) {
     return <main className="app">
       <section className="hero">
-        <div className="kicker">1Toke</div>
+        <BrandMark />
         <h1>Your pocket budtender.</h1>
         <p>Thirty seconds of setup and every report card gets scored against <i>you</i>, not the average stoner.</p>
       </section>
@@ -522,7 +524,7 @@ export default function Page() {
   }
 
   return <main className="app">
-    <div className="brandbar">🌿 1Toke</div>
+    <div className="brandbar"><BrandMark /></div>
     <section className="hero-line">
       <h1>{heroCopy[tab]}</h1>
     </section>
@@ -532,10 +534,10 @@ export default function Page() {
         <TunedForStrip sessionPrefs={sessionPrefs} setSessionPrefs={setSessionPrefs} savedPrefs={prefs} />
 
         <div className="row">
-          <label className={`filebtn ${armed ? 'armed' : ''}`}>📷 Snap the label
+          <label className={`filebtn ${armed ? 'armed' : ''}`}><Icon name="camera" /> Snap the label
             <input type="file" accept="image/*" capture="environment" onChange={e => { onImage(e.target.files?.[0] || null); e.target.value = ''; }} />
           </label>
-          <label className="filebtn">🖼 From gallery
+          <label className="filebtn"><Icon name="image" /> From gallery
             <input type="file" accept="image/*" onChange={e => { onImage(e.target.files?.[0] || null); e.target.value = ''; }} />
           </label>
         </div>
@@ -543,10 +545,10 @@ export default function Page() {
           <img className="preview" src={preview} alt="Selected product" />
           {busy && <div className="scan-overlay" aria-hidden="true">
             <div className="scan-line" />
-            <div className="scan-badge">🌿</div>
+            <div className="scan-badge"><Icon name="leaf" size={30} /></div>
             {identifiedName && <div className="scan-found" key={identifiedName}>{identifiedName}</div>}
           </div>}
-          {!busy && <button className="clear" onClick={() => onImage(null)} aria-label="Remove image">✕</button>}
+          {!busy && <button className="clear" onClick={() => onImage(null)} aria-label="Remove image"><Icon name="close" size={16} /></button>}
         </div>}
         <label>Or just ask
           <textarea value={question} onChange={e => setQuestion(e.target.value)} placeholder="Example: CBX L'Orange 29% THC. Good for creative daytime vibes?" />
@@ -596,9 +598,14 @@ export default function Page() {
     <nav className="nav">
       {navItems.map(t =>
         <button key={t.id} className={tab === t.id ? 'active' : ''} onClick={() => setTab(t.id)}>
-          <span className="nav-icon">{t.icon}</span>{t.label}
+          <span className="nav-icon"><Icon name={t.icon} /></span>{t.label}
         </button>
       )}
     </nav>
   </main>;
+}
+
+// The wordmark in the brand shape: "1" in the badge, "Toke" in the pill.
+function BrandMark() {
+  return <Capsule size="sm" badge="1" className="brand-capsule" badgeLabel="1Toke">Toke</Capsule>;
 }
